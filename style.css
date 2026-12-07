@@ -5,19 +5,20 @@
 }
 
 :root {
-  --bg: #111827;
-  --surface: #1f2937;
-  --surface-2: #374151;
-  --accent: #3b82f6;
-  --accent-text: #60a5fa;
+  --bg: #0f1722;
+  --surface: #1a2433;
+  --surface-alt: #243247;
+  --border: #2c3b52;
   --text: #ffffff;
-  --muted: #9ca3af;
+  --muted: #9aa7b8;
+  --accent: #3b82f6;
+  --accent-soft: #60a5fa;
 }
 
 body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
   background-color: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, Arial, sans-serif;
   min-height: 100vh;
 }
 
@@ -38,9 +39,9 @@ body {
 
 .top-header {
   position: absolute;
-  top: 20px;
-  left: 20px;
-  right: 20px;
+  top: 18px;
+  left: 18px;
+  right: 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -48,192 +49,184 @@ body {
 
 .header-left {
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
-.icon-btn, .cache-btn {
+.tool-btn,
+.cache-btn {
   background: var(--surface);
-  border: 1px solid rgba(255,255,255,0.1);
-  color: rgba(255,255,255,0.85);
+  border: 1px solid var(--border);
+  color: var(--text);
   border-radius: 8px;
   padding: 8px 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 600;
-  font-size: 0.9rem;
-  transition: background 0.2s;
 }
 
-.icon-btn:hover, .cache-btn:hover {
-  background: var(--surface-2);
-  color: #fff;
+.tool-btn:hover,
+.cache-btn:hover {
+  background: var(--surface-alt);
 }
 
 .brand-title {
-  font-size: clamp(2.2rem, 6vw, 4.8rem);
-  font-weight: 800;
-  color: var(--accent-text);
-  margin-bottom: 20px;
+  font-size: clamp(2.1rem, 6vw, 4.4rem);
+  font-weight: 900;
+  color: var(--accent-soft);
+  margin-bottom: 18px;
   line-height: 1.2;
 }
 
-#pslogo {
+.logo-btn {
   background: transparent;
   border: none;
   cursor: pointer;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 #ps-logo-container {
-  width: 136px;
-  height: 136px;
+  width: 132px;
+  height: 132px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.06);
-  padding: 5px;
+  padding: 4px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
   overflow: hidden;
-  border: 2px solid rgba(96, 165, 250, 0.4);
-  transition: transform 0.25s ease, border-color 0.25s ease;
-}
-
-#ps-logo-container:hover {
-  transform: scale(1.04);
-  border-color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 #ps-logo {
   width: 100%;
   height: 100%;
-  object-fit: cover;
   border-radius: 50%;
+  object-fit: cover;
   display: block;
 }
 
 #click-to-start-text {
-  font-size: clamp(1.9rem, 4.5vw, 3.2rem);
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
   font-weight: 800;
   cursor: pointer;
   margin-top: 6px;
 }
 
-#flavor-telegram-label {
-  font-size: 1.1rem;
-  font-weight: 600;
+#contact-line {
+  font-size: 1rem;
+  font-weight: 700;
   color: #93c5fd;
   margin-top: 8px;
 }
 
-.compatibilityMessage {
-  margin-top: 14px;
-  margin-bottom: 16px;
+.status-area {
+  margin: 14px 0 18px;
 }
 
 #PS4FW {
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: #ef4444;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f87171;
 }
 
-#PS4FW.ok {
+#PS4FW.detected {
   color: #34d399;
 }
 
 #exploitChainLabel {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: var(--muted);
   margin-top: 4px;
 }
 
-#choosejb-initial {
+.hen-card {
   background: var(--surface);
-  padding: 20px 26px;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  padding: 18px 24px;
+  min-width: 290px;
 }
 
-#choosejb-initial h3 {
-  font-size: 1.15rem;
-  margin-bottom: 14px;
+.hen-card h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
 }
 
-.hen-radio-row {
+.hen-options {
   display: flex;
-  gap: 16px;
+  gap: 12px;
   justify-content: center;
   flex-wrap: wrap;
 }
 
-.hen-radio-card {
-  display: flex;
+.hen-pill {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: rgba(55, 65, 81, 0.7);
-  padding: 10px 18px;
+  gap: 8px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  padding: 8px 16px;
   border-radius: 8px;
   cursor: pointer;
-  border: 2px solid transparent;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-.hen-radio-card.active {
+.hen-pill.active {
   border-color: var(--accent);
-  background: var(--surface-2);
 }
 
-.hen-radio-card input {
+.hen-pill input {
   accent-color: var(--accent);
-  width: 18px;
-  height: 18px;
 }
 
-#scrollDown {
+.scroll-btn {
   position: absolute;
-  bottom: 24px;
+  bottom: 20px;
   background: transparent;
   border: none;
-  color: #fff;
+  color: var(--muted);
+  font-size: 1.6rem;
   cursor: pointer;
-  opacity: 0.8;
 }
 
-#scrollDown:hover {
-  opacity: 1;
-}
-
-/* Exploit & Payloads Section */
 #exploit-main-screen {
-  padding: 24px;
-  max-width: 1200px;
+  max-width: 1180px;
   margin: 0 auto;
+  padding: 24px 18px 40px;
 }
 
-.exploit-grid {
+.grid-layout {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: 20px;
 }
 
-.panel-card {
+.panel {
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 20px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
 }
 
-.panel-top {
+.panel-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
-  flex-wrap: wrap;
   gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.panel-header h2 {
+  font-size: 1.1rem;
 }
 
 .fw-badge {
-  background: rgba(59, 130, 246, 0.2);
-  color: #93c5fd;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--accent-soft);
   padding: 4px 10px;
   border-radius: 6px;
   font-size: 0.85rem;
@@ -241,174 +234,162 @@ body {
 }
 
 #DebugConsole {
-  background: rgba(0,0,0,0.55);
+  background: rgba(5, 10, 18, 0.75);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  padding: 14px;
-  min-height: 220px;
-  max-height: 320px;
+  padding: 12px;
+  min-height: 200px;
+  max-height: 290px;
   overflow-y: auto;
+  margin-bottom: 14px;
   font-family: monospace;
   font-size: 0.85rem;
   color: #d1d5db;
-  margin-bottom: 14px;
   white-space: pre-wrap;
 }
 
-.fw-bar {
+.controls-row {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
 
-.fw-bar select {
-  background: var(--surface-2);
-  color: #fff;
-  border: 1px solid rgba(255,255,255,0.15);
-  padding: 6px 10px;
+.controls-row select {
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 6px;
-  font-weight: 600;
+  padding: 6px 10px;
+  font-weight: 700;
 }
 
-.play-btn {
+.action-btn {
   background: var(--accent);
   color: #fff;
   border: none;
-  padding: 7px 16px;
-  border-radius: 6px;
+  border-radius: 8px;
+  padding: 8px 16px;
   font-weight: 700;
   cursor: pointer;
   margin-left: auto;
 }
 
-.tab-bar {
+.tabs {
   display: flex;
   gap: 6px;
 }
 
 .tab-btn {
-  background: var(--surface-2);
+  background: var(--surface-alt);
   color: var(--muted);
-  border: none;
-  padding: 6px 12px;
+  border: 1px solid var(--border);
   border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 700;
   cursor: pointer;
-  font-weight: 600;
 }
 
 .tab-btn.active {
   background: var(--accent);
   color: #fff;
+  border-color: var(--accent);
 }
 
 .payload-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-height: 320px;
+  gap: 8px;
+  max-height: 290px;
   overflow-y: auto;
 }
 
-.payload-item {
-  background: rgba(17, 24, 39, 0.7);
-  border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 10px;
+.payload-row {
+  width: 100%;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
   padding: 12px 14px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  text-align: left;
   cursor: pointer;
-  transition: border-color 0.2s, transform 0.15s;
 }
 
-.payload-item:hover {
+.payload-row:hover {
   border-color: var(--accent);
-  transform: translateY(-1px);
 }
 
-.payload-item strong {
+.payload-row strong {
   display: block;
-  font-size: 1rem;
-  margin-bottom: 2px;
-}
-
-.payload-item small {
-  color: var(--muted);
-  font-size: 0.8rem;
-}
-
-.cat-tag {
-  font-size: 0.72rem;
-  padding: 3px 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(96, 165, 250, 0.4);
-  color: #93c5fd;
-}
-
-#site-footer {
-  text-align: center;
-  padding: 18px;
-  font-size: 0.85rem;
-  color: var(--muted);
-  border-top: 1px solid rgba(255,255,255,0.08);
-  margin-top: 20px;
-}
-
-/* Popups */
-.popup-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.65);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  padding: 16px;
-}
-
-.popup-box {
-  background: var(--surface);
-  padding: 24px;
-  border-radius: 12px;
-  max-width: 440px;
-  width: 100%;
-  text-align: center;
-}
-
-.popup-box h2 {
-  margin-bottom: 12px;
-  color: var(--accent-text);
-}
-
-.popup-box p {
-  color: #d1d5db;
-  margin-bottom: 10px;
   font-size: 0.95rem;
 }
 
-.popup-box .phones {
-  font-weight: 700;
-  color: #93c5fd;
-  margin-top: 8px;
+.payload-row small {
+  color: var(--muted);
+  font-size: 0.78rem;
 }
 
-.check-row {
+.badge {
+  font-size: 0.72rem;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--accent-soft);
+}
+
+.site-footer {
+  text-align: center;
+  padding: 18px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 15, 0.75);
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  margin: 16px 0;
-  cursor: pointer;
+  padding: 16px;
+  z-index: 100;
 }
 
-.close-btn {
-  margin-top: 14px;
+.modal-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  max-width: 420px;
   width: 100%;
-  background: var(--accent);
-  color: #fff;
-  border: none;
-  padding: 10px;
-  border-radius: 8px;
-  font-weight: 700;
+  text-align: center;
+}
+
+.modal-card h3 {
+  margin-bottom: 10px;
+  color: var(--accent-soft);
+}
+
+.modal-card p {
+  margin-bottom: 10px;
+  color: #d1d5db;
+  font-size: 0.92rem;
+}
+
+.phones {
+  font-weight: 800;
+  color: #93c5fd !important;
+}
+
+.checkbox-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 14px 0;
   cursor: pointer;
 }
