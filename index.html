@@ -3,142 +3,99 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zinzana-Store | هوست بلايستيشن 4 التلقائي</title>
+  <title>Zinzana-Store - زنزانة ستور</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <div class="bg-glow"></div>
-
-  <!-- الشريط العلوي -->
-  <header class="navbar">
-    <div class="container nav-content">
-      <div class="brand">
-        <span class="brand-badge">AUTO HOST</span>
-        <h1>Zinzana<span>-Store</span></h1>
-      </div>
-      <div class="nav-actions">
-        <a href="tel:01222496022" class="btn-outline">📞 01222496022</a>
-        <a href="https://wa.me/201112687574" target="_blank" class="btn-primary">💬 واتساب 01112687574</a>
-      </div>
+  <!-- الشريط العلوي: أزرار الأدوات يسار + Update Cache يمين -->
+  <header class="top-toolbar">
+    <div class="left-tools">
+      <button class="tool-btn" id="settingsBtn" title="إعدادات الهوست">⚙️</button>
+      <button class="tool-btn" id="infoBtn" title="معلومات المتجر والعنوان">i</button>
+      <button class="tool-btn" id="themeBtn" title="تغيير لون التمييز">🎨</button>
     </div>
+    <button class="update-cache-btn" id="updateCacheBtn">Update Cache</button>
   </header>
 
-  <main class="container">
+  <!-- المحتوى المركزي بنفس ترتيب لقطة WebKitty -->
+  <main class="center-stage">
 
-    <!-- قسم البانر الرئيسي -->
-    <section class="hero-card">
-      <div class="banner-wrapper">
-        <img src="unnam1ed.jpg" onerror="this.onerror=null;this.src='img.jpg';" alt="Zinzana-Store Banner" class="banner-img" id="bannerPreview" />
-      </div>
-      <div class="hero-info">
-        <div class="service-tags">
-          <span class="tag">⚡ صيانة فورية</span>
-          <span class="tag">🎮 تنزيل وتحميل ألعاب PS4 & PS5</span>
-          <span class="tag">🤖 كشف تلقائي لإصدار الجهاز</span>
-        </div>
-        <p class="address">
-          📍 <strong>العنوان:</strong> شبرا الخيمة - ش عطية ذكري بجوار مدرسة هدى شعراوي، مدينة عمر بن الخطاب
-        </p>
-      </div>
-    </section>
+    <!-- العنوان الرئيسي الكبير -->
+    <h1 class="main-title">Zinzana-Store - زنزانة ستور</h1>
 
-    <!-- لوحة الكشف التلقائي والتفعيل -->
-    <section class="host-panel">
-      <div class="panel-header">
-        <div>
-          <h2>هوست التفعيل التلقائي - Zinzana-Store</h2>
-          <p class="device-detect-info" id="deviceDetectInfo">جاري فحص إصدار المتصفح والجهاز...</p>
-        </div>
-        <div class="status-box" id="statusBox">
-          <span class="dot" id="statusDot"></span>
-          <span id="statusText">جاري الكشف التلقائي...</span>
-        </div>
-      </div>
+    <!-- الشعار الدائري مع صورتك الخاصة -->
+    <div class="emblem-wrap" id="emblemTrigger" title="اضغط للتشغيل">
+      <img src="unnam1ed.jpg" onerror="this.onerror=null;this.src='img.jpg';" alt="Zinzana-Store" class="emblem-img" />
+    </div>
 
-      <!-- أزرار الإصدارات (تُحدد تلقائياً حسب الجهاز أو يدوياً) -->
-      <div class="fw-grid" id="fwGrid">
-        <button class="fw-btn" data-fw="5.05">FW 5.05</button>
-        <button class="fw-btn" data-fw="6.72">FW 6.72</button>
-        <button class="fw-btn" data-fw="7.02">FW 7.02</button>
-        <button class="fw-btn" data-fw="7.55">FW 7.55</button>
-        <button class="fw-btn" data-fw="9.00">FW 9.00</button>
-        <button class="fw-btn" data-fw="11.00">FW 11.00</button>
-        <button class="fw-btn" data-fw="12.00+">FW 12.00+</button>
-      </div>
+    <!-- زر التشغيل الرئيسي -->
+    <button class="start-btn" id="startBtn">Click to start</button>
 
-      <!-- خيار التفعيل التلقائي الفوري عند فتح الصفحة -->
-      <div class="auto-bar">
-        <label class="auto-toggle">
-          <input type="checkbox" id="autoRunCheck" checked />
-          <span>تفعيل GoldHEN تلقائياً عند التعرف على جهاز PS4</span>
-        </label>
-        <span class="ua-badge" id="uaBadge">User-Agent: جاري القراءة...</span>
-      </div>
+    <!-- سطر التواصل والخدمات -->
+    <div class="meta-line">[01222496022 | 01112687574 - صيانة فورية وألعاب PS4]</div>
 
-      <!-- زر التفعيل الرئيسي -->
-      <div class="main-action">
-        <button class="goldhen-btn" id="activateBtn">
-          <span class="icon">👑</span>
-          <div>
-            <strong>تفعيل GoldHEN v2.4b18.3</strong>
-            <small id="selectedFwLabel">الإصدار المكتشف: جاري الفحص...</small>
-          </div>
+    <!-- رسالة التعرف التلقائي على الجهاز والمنصة -->
+    <div class="platform-status" id="platformStatus">جاري فحص الجهاز والمنصة...</div>
+    <div class="sub-status" id="subStatus">-</div>
+
+    <!-- صندوق اختيار نوع الهين -->
+    <div class="hen-box">
+      <div class="hen-box-title">Choose your HEN flavor</div>
+      <div class="hen-options">
+        <button class="hen-pill active" id="optGoldHen" data-hen="GoldHEN">
+          <span class="radio-dot"></span>
+          <span>GoldHEN</span>
+        </button>
+        <button class="hen-pill" id="optPs4Hen" data-hen="PS4HEN">
+          <span class="radio-dot"></span>
+          <span>PS4HEN</span>
         </button>
       </div>
+    </div>
 
-      <!-- شريط التقدم -->
-      <div class="progress-container" id="progressContainer">
-        <div class="progress-bar" id="progressBar"></div>
+    <!-- سهم فتح لوحة البايلودات والإصدارات -->
+    <button class="drawer-arrow" id="drawerArrowBtn" aria-label="عرض المزيد">▼</button>
+
+    <!-- لوحة منسدلة للبايلودات وإصدارات السوفت وير وبيانات المتجر -->
+    <section class="extra-drawer" id="extraDrawer">
+      <div class="fw-mini-row" id="fwMiniRow">
+        <button class="fw-pill" data-fw="5.05">5.05</button>
+        <button class="fw-pill" data-fw="6.72">6.72</button>
+        <button class="fw-pill" data-fw="7.02">7.02</button>
+        <button class="fw-pill" data-fw="7.55">7.55</button>
+        <button class="fw-pill active" data-fw="9.00">9.00</button>
+        <button class="fw-pill" data-fw="11.00">11.00</button>
       </div>
 
-      <!-- البايلودات الإضافية -->
-      <h3 class="section-title">البايلودات والأدوات الإضافية (Payloads)</h3>
-      <div class="payloads-grid">
-        <button class="payload-card" data-name="FTP Server" data-file="payloads/ftp.bin">
-          <span class="p-icon">📂</span>
-          <h4>FTP Server</h4>
-          <p>نقل الملفات والألعاب من الكمبيوتر</p>
-        </button>
-        <button class="payload-card" data-name="App2USB" data-file="payloads/app2usb.bin">
-          <span class="p-icon">💾</span>
-          <h4>App2USB</h4>
-          <p>نقل الألعاب إلى الهارد الخارجي</p>
-        </button>
-        <button class="payload-card" data-name="Disable Updates" data-file="payloads/disable-updates.bin">
-          <span class="p-icon">🛡️</span>
-          <h4>Disable Updates</h4>
-          <p>حظر تحديثات النظام التلقائية</p>
-        </button>
-        <button class="payload-card" data-name="Orbis Toolbox" data-file="payloads/orbis-toolbox.bin">
-          <span class="p-icon">⚙️</span>
-          <h4>Orbis Toolbox</h4>
-          <p>أدوات المطورين وإظهار حرارة الجهاز</p>
-        </button>
-        <button class="payload-card" data-name="BinLoader 9020" data-file="payloads/binloader.bin">
-          <span class="p-icon">🔌</span>
-          <h4>BinLoader 9020</h4>
-          <p>استقبال البايلودات عبر الشبكة</p>
-        </button>
-        <button class="payload-card" data-name="WebRTE Cheats" data-file="payloads/webrte.bin">
-          <span class="p-icon">🎯</span>
-          <h4>WebRTE Cheats</h4>
-          <p>تفعيل الشفرات والتعريبات</p>
-        </button>
+      <div class="payload-mini-grid">
+        <button class="mini-p-btn" data-payload="FTP Server">FTP</button>
+        <button class="mini-p-btn" data-payload="App2USB">App2USB</button>
+        <button class="mini-p-btn" data-payload="Disable Updates">Disable Updates</button>
+        <button class="mini-p-btn" data-payload="Orbis Toolbox">Orbis Toolbox</button>
+        <button class="mini-p-btn" data-payload="BinLoader">BinLoader</button>
+        <button class="mini-p-btn" data-payload="WebRTE">WebRTE</button>
+      </div>
+
+      <div class="store-address-box">
+        شبرا الخيمة - ش عطية ذكري بجوار مدرسة هدى شعراوي، مدينة عمر بن الخطاب | 01222496022 - 01112687574
       </div>
     </section>
 
   </main>
 
-  <footer class="footer">
-    <div class="container">
-      <p>© 2026 <strong>Zinzana-Store</strong> — جميع الحقوق محفوظة | صيانة فورية وتحميل ألعاب PS4 & PS5</p>
-      <p class="footer-phones">للتواصل: 01222496022 — 01112687574</p>
+  <!-- نافذة معلومات منبثقة خفيفة عند الضغط على زر i أو الإعدادات -->
+  <div class="modal-backdrop" id="infoModal">
+    <div class="modal-card">
+      <h3 id="modalTitle">Zinzana-Store</h3>
+      <p id="modalBody">صيانة فورية وتنزيل وتحميل ألعاب بلايستيشن 4 — شبرا الخيمة، ش عطية ذكري بجوار مدرسة هدى شعراوي، مدينة عمر بن الخطاب.</p>
+      <div class="modal-phones">📞 01222496022 — 💬 01112687574</div>
+      <button class="modal-close" id="closeModalBtn">إغلاق</button>
     </div>
-  </footer>
+  </div>
 
   <script src="script.js"></script>
 </body>
