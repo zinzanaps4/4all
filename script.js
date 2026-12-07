@@ -84,9 +84,27 @@ function cycleThemeColor() {
   document.documentElement.style.setProperty('--accent-text', themes[themeIdx].text);
 }
 
-function updateOfflineCache() {
+async function updateOfflineCache() {
   const btn = document.getElementById('updateCache');
-  btn.textContent = 'Updating...';
+  if (btn) btn.textContent = 'Updating...';
+  logConsole('Updating offline cache...');
+
+  if ('caches' in window) {
+    try {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    } catch (_) {}
+  }
+
+  if ('serviceWorker' in navigator) {
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      for (const r of regs) {
+        await r.update();
+      }
+    } catch (_) {}
+  }
+
   const appCache = window.applicationCache;
   if (appCache) {
     try {
@@ -97,10 +115,12 @@ function updateOfflineCache() {
       }
     } catch (_) {}
   }
+
   setTimeout(() => {
-    btn.textContent = 'Update Cache';
-    logConsole('Cache check completed.');
-  }, 600);
+    if (btn) btn.textContent = 'Update Cache';
+    logConsole('Cache updated. Reloading...');
+    location.reload();
+  }, 650);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -133,3 +153,13 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(startJailbreak, 1200);
   }
 });
+
+
+// Register Service Worker for offline caching
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').then(() => {
+      logConsole('Offline cache (Service Worker) active.');
+    }).catch(() => {});
+  });
+}
