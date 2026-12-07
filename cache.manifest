@@ -1,0 +1,11 @@
+CACHE MANIFEST
+# Zinzana-Store Offline Cache v2.0
+
+CACHE:
+index.html
+style.css
+script.js
+icon0.png
+
+NETWORK:
+*

@@ -1,179 +1,135 @@
+let selectedHen = localStorage.getItem('jbFlavor') || 'GoldHEN';
+let currentFw = '9.00';
+let isPS4 = false;
+
+function logConsole(msg) {
+  const el = document.getElementById('console');
+  if (!el) return;
+  if (el.textContent === 'Waiting for user action...') el.textContent = '';
+  el.textContent += `[Zinzana-Store] ${msg}
+`;
+  const box = document.getElementById('DebugConsole');
+  if (box) box.scrollTop = box.scrollHeight;
+}
+
+function saveJbFlavor(val) {
+  selectedHen = val;
+  localStorage.setItem('jbFlavor', val);
+  document.getElementById('goldhen-label-initial').classList.toggle('active', val === 'GoldHEN');
+  document.getElementById('PS4HEN-label-initial').classList.toggle('active', val === 'PS4HEN');
+  document.getElementById('exploitChainLabel').textContent = `Selected: ${selectedHen} | FW ${currentFw}`;
+}
+
+function manualFwChange(fw) {
+  currentFw = fw;
+  document.getElementById('fwBadge').textContent = `FW: ${fw}`;
+  document.getElementById('exploitChainLabel').textContent = `Selected: ${selectedHen} | FW ${currentFw}`;
+  logConsole(`Firmware manually set to ${fw}`);
+}
+
+async function runPayload(title, fileName) {
+  logConsole(`Loading ${title} (${fileName}) for FW ${currentFw}...`);
+  const paths = [`payloads/${currentFw}/${fileName}`, `payloads/${fileName}`];
+  let found = null;
+  for (const p of paths) {
+    try {
+      const r = await fetch(p, { cache: 'no-store' });
+      if (r.ok) {
+        const buf = await r.arrayBuffer();
+        found = `${p} (${buf.byteLength} bytes)`;
+        break;
+      }
+    } catch (_) {}
+  }
+  if (found) {
+    logConsole(`Ready: ${found}`);
+  } else {
+    logConsole(`File ${fileName} not found in payloads/ folder.`);
+  }
+}
+
+function startJailbreak() {
+  const startLabel = document.getElementById('click-to-start-text');
+  startLabel.textContent = 'Running...';
+  const bin = selectedHen === 'PS4HEN' ? 'ps4hen.bin' : 'goldhen.bin';
+  runPayload(selectedHen, bin).finally(() => {
+    setTimeout(() => {
+      startLabel.textContent = 'Click to start';
+    }, 700);
+  });
+}
+
+function switchTab(tabName, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  ['tools', 'homebrew', 'linux'].forEach(t => {
+    document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tabName);
+  });
+}
+
+function togglePopup(id) {
+  document.getElementById(id).classList.toggle('hidden');
+}
+
+const themes = [
+  { accent: '#3b82f6', text: '#60a5fa' },
+  { accent: '#10b981', text: '#34d399' },
+  { accent: '#f59e0b', text: '#fbbf24' },
+  { accent: '#8b5cf6', text: '#a78bfa' }
+];
+let themeIdx = 0;
+function cycleThemeColor() {
+  themeIdx = (themeIdx + 1) % themes.length;
+  document.documentElement.style.setProperty('--accent', themes[themeIdx].accent);
+  document.documentElement.style.setProperty('--accent-text', themes[themeIdx].text);
+}
+
+function updateOfflineCache() {
+  const btn = document.getElementById('updateCache');
+  btn.textContent = 'Updating...';
+  const appCache = window.applicationCache;
+  if (appCache) {
+    try {
+      if (appCache.status === appCache.UPDATEREADY) {
+        appCache.swapCache();
+      } else {
+        appCache.update();
+      }
+    } catch (_) {}
+  }
+  setTimeout(() => {
+    btn.textContent = 'Update Cache';
+    logConsole('Cache check completed.');
+  }, 600);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  const platformStatus = document.getElementById('platformStatus');
-  const subStatus = document.getElementById('subStatus');
-  const startBtn = document.getElementById('startBtn');
-  const emblemTrigger = document.getElementById('emblemTrigger');
-  const updateCacheBtn = document.getElementById('updateCacheBtn');
-  const optGoldHen = document.getElementById('optGoldHen');
-  const optPs4Hen = document.getElementById('optPs4Hen');
-  const drawerArrowBtn = document.getElementById('drawerArrowBtn');
-  const extraDrawer = document.getElementById('extraDrawer');
-  const fwPills = document.querySelectorAll('.fw-pill');
-  const miniPayloadBtns = document.querySelectorAll('.mini-p-btn');
-
-  const settingsBtn = document.getElementById('settingsBtn');
-  const infoBtn = document.getElementById('infoBtn');
-  const themeBtn = document.getElementById('themeBtn');
-  const infoModal = document.getElementById('infoModal');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalBody = document.getElementById('modalBody');
-  const closeModalBtn = document.getElementById('closeModalBtn');
-
-  let selectedHen = 'GoldHEN';
-  let selectedFw = '9.00';
-  let isPs4 = false;
-  let platformName = 'Windows';
-
   const ua = navigator.userAgent || '';
   const ps4Match = ua.match(/PlayStation 4[\/\s]([0-9]+\.[0-9]+)/i);
+  const fwEl = document.getElementById('PS4FW');
+  const selectEl = document.getElementById('ps4FwSelect');
 
   if (ps4Match && ps4Match[1]) {
-    isPs4 = true;
-    selectedFw = ps4Match[1];
-    platformStatus.textContent = `PS4 detected — Firmware ${selectedFw}`;
-    platformStatus.classList.add('ps4-detected');
-    subStatus.textContent = `Auto-selected FW ${selectedFw} • ${selectedHen}`;
-
-    fwPills.forEach(p => {
-      p.classList.toggle('active', p.dataset.fw === selectedFw);
-    });
+    isPS4 = true;
+    currentFw = ps4Match[1];
+    fwEl.textContent = `PS4 detected — Firmware ${currentFw}`;
+    fwEl.classList.add('ok');
+    selectEl.value = currentFw;
   } else {
-    if (/Android/i.test(ua)) platformName = 'Android';
-    else if (/iPhone|iPad|iPod/i.test(ua)) platformName = 'iOS';
-    else if (/Mac/i.test(ua)) platformName = 'macOS';
-    else if (/Linux/i.test(ua)) platformName = 'Linux';
-    else platformName = 'Windows';
-
-    platformStatus.textContent = `You are not on a PS4, platform: ${platformName}`;
-    platformStatus.classList.remove('ps4-detected');
-    subStatus.textContent = `Default FW: ${selectedFw} • ${selectedHen}`;
+    let plat = 'Windows';
+    if (/Android/i.test(ua)) plat = 'Android';
+    else if (/iPhone|iPad/i.test(ua)) plat = 'iOS';
+    else if (/Mac/i.test(ua)) plat = 'macOS';
+    else if (/Linux/i.test(ua)) plat = 'Linux';
+    fwEl.textContent = `You are not on a PS4, platform: ${plat}`;
   }
 
-  const payloadFileMap = {
-    'GoldHEN': 'goldhen.bin',
-    'PS4HEN': 'ps4hen.bin',
-    'FTP Server': 'ftp.bin',
-    'App2USB': 'app2usb.bin',
-    'Disable Updates': 'disable-updates.bin',
-    'Orbis Toolbox': 'orbis-toolbox.bin',
-    'BinLoader': 'binloader.bin',
-    'WebRTE': 'webrte.bin'
-  };
+  document.getElementById('fwBadge').textContent = `FW: ${currentFw}`;
+  saveJbFlavor(selectedHen);
 
-  async function loadPayloadFile(labelText, payloadKey) {
-    const fileName = payloadFileMap[payloadKey] || 'goldhen.bin';
-    const candidatePaths = [
-      `payloads/${selectedFw}/${fileName}`,
-      `payloads/${fileName}`,
-      `${fileName}`
-    ];
-
-    startBtn.textContent = 'Loading...';
-    subStatus.textContent = `Fetching ${labelText} (${fileName}) for FW ${selectedFw}...`;
-
-    let loadedBuffer = null;
-    let foundUrl = null;
-
-    for (const url of candidatePaths) {
-      try {
-        const res = await fetch(url, { cache: 'no-store' });
-        if (res.ok) {
-          loadedBuffer = await res.arrayBuffer();
-          foundUrl = url;
-          break;
-        }
-      } catch (_) {}
-    }
-
-    setTimeout(() => {
-      startBtn.textContent = 'Click to start';
-      if (foundUrl && loadedBuffer) {
-        const kb = (loadedBuffer.byteLength / 1024).toFixed(1);
-        subStatus.textContent = `Loaded ${foundUrl} (${kb} KB) • FW ${selectedFw} Ready`;
-      } else {
-        subStatus.textContent = `Payload ${fileName} not found for FW ${selectedFw}`;
-      }
-    }, 550);
+  const autoCheck = document.getElementById('autoJbCheck');
+  autoCheck.checked = localStorage.getItem('autoJb') === 'true';
+  if (isPS4 && autoCheck.checked) {
+    setTimeout(startJailbreak, 1200);
   }
-
-  function setHenFlavor(flavor) {
-    selectedHen = flavor;
-    optGoldHen.classList.toggle('active', flavor === 'GoldHEN');
-    optPs4Hen.classList.toggle('active', flavor === 'PS4HEN');
-    subStatus.textContent = isPs4
-      ? `PS4 FW ${selectedFw} • ${selectedHen}`
-      : `Platform: ${platformName} • ${selectedHen} (FW ${selectedFw})`;
-  }
-
-  optGoldHen.addEventListener('click', () => setHenFlavor('GoldHEN'));
-  optPs4Hen.addEventListener('click', () => setHenFlavor('PS4HEN'));
-
-  function handleStart() {
-    loadPayloadFile(selectedHen, selectedHen);
-  }
-
-  startBtn.addEventListener('click', handleStart);
-  emblemTrigger.addEventListener('click', handleStart);
-
-  updateCacheBtn.addEventListener('click', () => {
-    updateCacheBtn.textContent = 'Updating...';
-    subStatus.textContent = 'Checking payloads & cache status...';
-    setTimeout(() => {
-      updateCacheBtn.textContent = 'Update Cache';
-      subStatus.textContent = `Cache refreshed • ${selectedHen} (FW ${selectedFw})`;
-    }, 650);
-  });
-
-  drawerArrowBtn.addEventListener('click', () => {
-    const opened = extraDrawer.classList.toggle('open');
-    drawerArrowBtn.classList.toggle('open', opened);
-  });
-
-  fwPills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      fwPills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      selectedFw = pill.dataset.fw;
-      subStatus.textContent = `Selected FW ${selectedFw} • ${selectedHen}`;
-    });
-  });
-
-  miniPayloadBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const payload = btn.dataset.payload;
-      loadPayloadFile(payload, payload);
-    });
-  });
-
-  function openModal(title, body) {
-    modalTitle.textContent = title;
-    modalBody.textContent = body;
-    infoModal.classList.add('open');
-  }
-
-  infoBtn.addEventListener('click', () => {
-    openModal(
-      'Zinzana-Store — زنزانة ستور',
-      'صيانة فورية وتنزيل وتحميل ألعاب بلايستيشن 4 — العنوان: شبرا الخيمة، ش عطية ذكري بجوار مدرسة هدى شعراوي، مدينة عمر بن الخطاب.'
-    );
-  });
-
-  settingsBtn.addEventListener('click', () => {
-    openModal(
-      'إعدادات الكشف التلقائي',
-      `المنصة المكتشفة: ${platformName} | السوفت وير المحدد: ${selectedFw} | الهين المختار: ${selectedHen}.`
-    );
-  });
-
-  const accents = ['#2589ff', '#10b981', '#f59e0b', '#a855f7'];
-  let accentIdx = 0;
-  themeBtn.addEventListener('click', () => {
-    accentIdx = (accentIdx + 1) % accents.length;
-    document.documentElement.style.setProperty('--accent', accents[accentIdx]);
-  });
-
-  closeModalBtn.addEventListener('click', () => infoModal.classList.remove('open'));
-  infoModal.addEventListener('click', (e) => {
-    if (e.target === infoModal) infoModal.classList.remove('open');
-  });
 });
