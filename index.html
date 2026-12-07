@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zinzana-Store | هوست بلايستيشن 4 وصيانة فورية</title>
+  <title>Zinzana-Store | هوست بلايستيشن 4 التلقائي</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
   <header class="navbar">
     <div class="container nav-content">
       <div class="brand">
-        <span class="brand-badge">PS4 HOST</span>
+        <span class="brand-badge">AUTO HOST</span>
         <h1>Zinzana<span>-Store</span></h1>
       </div>
       <div class="nav-actions">
@@ -32,13 +32,13 @@
     <!-- قسم البانر الرئيسي -->
     <section class="hero-card">
       <div class="banner-wrapper">
-        <img src="img.jpg" alt="Zinzana-Store Banner" class="banner-img" id="bannerPreview" />
+        <img src="unnam1ed.jpg" onerror="this.onerror=null;this.src='img.jpg';" alt="Zinzana-Store Banner" class="banner-img" id="bannerPreview" />
       </div>
       <div class="hero-info">
         <div class="service-tags">
           <span class="tag">⚡ صيانة فورية</span>
-          <span class="tag">🎮 تنزيل وتحميل ألعاب PS4 معدل</span>
-          <span class="tag">🛠️ فك شفرة وتحديثات</span>
+          <span class="tag">🎮 تنزيل وتحميل ألعاب PS4 & PS5</span>
+          <span class="tag">🤖 كشف تلقائي لإصدار الجهاز</span>
         </div>
         <p class="address">
           📍 <strong>العنوان:</strong> شبرا الخيمة - ش عطية ذكري بجوار مدرسة هدى شعراوي، مدينة عمر بن الخطاب
@@ -46,25 +46,37 @@
       </div>
     </section>
 
-    <!-- لوحة تحكم هوست بلايستيشن 4 -->
+    <!-- لوحة الكشف التلقائي والتفعيل -->
     <section class="host-panel">
       <div class="panel-header">
-        <h2>لوحة تفعيل الهوست - Zinzana-Store</h2>
+        <div>
+          <h2>هوست التفعيل التلقائي - Zinzana-Store</h2>
+          <p class="device-detect-info" id="deviceDetectInfo">جاري فحص إصدار المتصفح والجهاز...</p>
+        </div>
         <div class="status-box" id="statusBox">
-          <span class="dot"></span>
-          <span id="statusText">جاهز للتفعيل — اختر إصدار السوفت وير</span>
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">جاري الكشف التلقائي...</span>
         </div>
       </div>
 
-      <!-- اختيار إصدار السوفت وير -->
+      <!-- أزرار الإصدارات (تُحدد تلقائياً حسب الجهاز أو يدوياً) -->
       <div class="fw-grid" id="fwGrid">
         <button class="fw-btn" data-fw="5.05">FW 5.05</button>
         <button class="fw-btn" data-fw="6.72">FW 6.72</button>
         <button class="fw-btn" data-fw="7.02">FW 7.02</button>
         <button class="fw-btn" data-fw="7.55">FW 7.55</button>
-        <button class="fw-btn active" data-fw="9.00">FW 9.00 (مستقر)</button>
-        <button class="fw-btn" data-fw="11.00">FW 11.00 (PPPwn)</button>
-        <button class="fw-btn" data-fw="12.00 - 13.52">FW 12.00+</button>
+        <button class="fw-btn" data-fw="9.00">FW 9.00</button>
+        <button class="fw-btn" data-fw="11.00">FW 11.00</button>
+        <button class="fw-btn" data-fw="12.00+">FW 12.00+</button>
+      </div>
+
+      <!-- خيار التفعيل التلقائي الفوري عند فتح الصفحة -->
+      <div class="auto-bar">
+        <label class="auto-toggle">
+          <input type="checkbox" id="autoRunCheck" checked />
+          <span>تفعيل GoldHEN تلقائياً عند التعرف على جهاز PS4</span>
+        </label>
+        <span class="ua-badge" id="uaBadge">User-Agent: جاري القراءة...</span>
       </div>
 
       <!-- زر التفعيل الرئيسي -->
@@ -73,7 +85,7 @@
           <span class="icon">👑</span>
           <div>
             <strong>تفعيل GoldHEN v2.4b18.3</strong>
-            <small id="selectedFwLabel">الإصدار المحدد: PS4 9.00</small>
+            <small id="selectedFwLabel">الإصدار المكتشف: جاري الفحص...</small>
           </div>
         </button>
       </div>
@@ -86,32 +98,32 @@
       <!-- البايلودات الإضافية -->
       <h3 class="section-title">البايلودات والأدوات الإضافية (Payloads)</h3>
       <div class="payloads-grid">
-        <button class="payload-card" data-name="FTP Server">
+        <button class="payload-card" data-name="FTP Server" data-file="payloads/ftp.bin">
           <span class="p-icon">📂</span>
           <h4>FTP Server</h4>
           <p>نقل الملفات والألعاب من الكمبيوتر</p>
         </button>
-        <button class="payload-card" data-name="App2USB">
+        <button class="payload-card" data-name="App2USB" data-file="payloads/app2usb.bin">
           <span class="p-icon">💾</span>
           <h4>App2USB</h4>
           <p>نقل الألعاب إلى الهارد الخارجي</p>
         </button>
-        <button class="payload-card" data-name="Disable Updates">
+        <button class="payload-card" data-name="Disable Updates" data-file="payloads/disable-updates.bin">
           <span class="p-icon">🛡️</span>
           <h4>Disable Updates</h4>
           <p>حظر تحديثات النظام التلقائية</p>
         </button>
-        <button class="payload-card" data-name="Orbis Toolbox">
+        <button class="payload-card" data-name="Orbis Toolbox" data-file="payloads/orbis-toolbox.bin">
           <span class="p-icon">⚙️</span>
           <h4>Orbis Toolbox</h4>
           <p>أدوات المطورين وإظهار حرارة الجهاز</p>
         </button>
-        <button class="payload-card" data-name="BinLoader">
+        <button class="payload-card" data-name="BinLoader 9020" data-file="payloads/binloader.bin">
           <span class="p-icon">🔌</span>
           <h4>BinLoader 9020</h4>
           <p>استقبال البايلودات عبر الشبكة</p>
         </button>
-        <button class="payload-card" data-name="WebRTE / Cheats">
+        <button class="payload-card" data-name="WebRTE Cheats" data-file="payloads/webrte.bin">
           <span class="p-icon">🎯</span>
           <h4>WebRTE Cheats</h4>
           <p>تفعيل الشفرات والتعريبات</p>
@@ -123,7 +135,7 @@
 
   <footer class="footer">
     <div class="container">
-      <p>© 2026 <strong>Zinzana-Store</strong> — جميع الحقوق محفوظة | صيانة فورية وتحميل ألعاب PS4</p>
+      <p>© 2026 <strong>Zinzana-Store</strong> — جميع الحقوق محفوظة | صيانة فورية وتحميل ألعاب PS4 & PS5</p>
       <p class="footer-phones">للتواصل: 01222496022 — 01112687574</p>
     </div>
   </footer>

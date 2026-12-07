@@ -199,6 +199,12 @@ body {
   color: var(--cyan);
 }
 
+.device-detect-info {
+  font-size: 0.88rem;
+  color: #8bf7fa;
+  margin-top: 4px;
+}
+
 .status-box {
   display: flex;
   align-items: center;
@@ -222,7 +228,7 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 10px;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .fw-btn {
@@ -248,6 +254,41 @@ body {
   color: #04101f;
   border-color: var(--cyan);
   box-shadow: 0 0 18px var(--cyan-glow);
+}
+
+.auto-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  font-size: 0.86rem;
+}
+
+.auto-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.auto-toggle input {
+  accent-color: var(--cyan);
+  width: 16px;
+  height: 16px;
+}
+
+.ua-badge {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  direction: ltr;
 }
 
 /* Main GoldHEN Button */
