@@ -24,7 +24,6 @@ document.addEventListener('DOMContentLoaded', () => {
   let isPs4 = false;
   let platformName = 'Windows';
 
-  // التعرف التلقائي على الجهاز والمنصة وإصدار PS4
   const ua = navigator.userAgent || '';
   const ps4Match = ua.match(/PlayStation 4[\/\s]([0-9]+\.[0-9]+)/i);
 
@@ -50,7 +49,53 @@ document.addEventListener('DOMContentLoaded', () => {
     subStatus.textContent = `Default FW: ${selectedFw} • ${selectedHen}`;
   }
 
-  // اختيار GoldHEN أو PS4HEN
+  const payloadFileMap = {
+    'GoldHEN': 'goldhen.bin',
+    'PS4HEN': 'ps4hen.bin',
+    'FTP Server': 'ftp.bin',
+    'App2USB': 'app2usb.bin',
+    'Disable Updates': 'disable-updates.bin',
+    'Orbis Toolbox': 'orbis-toolbox.bin',
+    'BinLoader': 'binloader.bin',
+    'WebRTE': 'webrte.bin'
+  };
+
+  async function loadPayloadFile(labelText, payloadKey) {
+    const fileName = payloadFileMap[payloadKey] || 'goldhen.bin';
+    const candidatePaths = [
+      `payloads/${selectedFw}/${fileName}`,
+      `payloads/${fileName}`,
+      `${fileName}`
+    ];
+
+    startBtn.textContent = 'Loading...';
+    subStatus.textContent = `Fetching ${labelText} (${fileName}) for FW ${selectedFw}...`;
+
+    let loadedBuffer = null;
+    let foundUrl = null;
+
+    for (const url of candidatePaths) {
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (res.ok) {
+          loadedBuffer = await res.arrayBuffer();
+          foundUrl = url;
+          break;
+        }
+      } catch (_) {}
+    }
+
+    setTimeout(() => {
+      startBtn.textContent = 'Click to start';
+      if (foundUrl && loadedBuffer) {
+        const kb = (loadedBuffer.byteLength / 1024).toFixed(1);
+        subStatus.textContent = `Loaded ${foundUrl} (${kb} KB) • FW ${selectedFw} Ready`;
+      } else {
+        subStatus.textContent = `Payload ${fileName} not found for FW ${selectedFw}`;
+      }
+    }, 550);
+  }
+
   function setHenFlavor(flavor) {
     selectedHen = flavor;
     optGoldHen.classList.toggle('active', flavor === 'GoldHEN');
@@ -63,35 +108,22 @@ document.addEventListener('DOMContentLoaded', () => {
   optGoldHen.addEventListener('click', () => setHenFlavor('GoldHEN'));
   optPs4Hen.addEventListener('click', () => setHenFlavor('PS4HEN'));
 
-  // تشغيل التفعيل عند الضغط على Click to start أو الشعار
   function handleStart() {
-    startBtn.textContent = 'Loading...';
-    subStatus.textContent = `Launching ${selectedHen} for FW ${selectedFw}...`;
-
-    setTimeout(() => {
-      startBtn.textContent = 'Click to start';
-      if (isPs4) {
-        subStatus.textContent = `${selectedHen} prepared for PS4 ${selectedFw} — Zinzana-Store`;
-      } else {
-        subStatus.textContent = `Ready (${selectedHen} / FW ${selectedFw}) — Open on PS4 browser to run exploit`;
-      }
-    }, 1100);
+    loadPayloadFile(selectedHen, selectedHen);
   }
 
   startBtn.addEventListener('click', handleStart);
   emblemTrigger.addEventListener('click', handleStart);
 
-  // زر Update Cache
   updateCacheBtn.addEventListener('click', () => {
     updateCacheBtn.textContent = 'Updating...';
-    subStatus.textContent = 'Refreshing host cache...';
+    subStatus.textContent = 'Checking payloads & cache status...';
     setTimeout(() => {
       updateCacheBtn.textContent = 'Update Cache';
-      subStatus.textContent = `Cache updated • ${selectedHen} (FW ${selectedFw})`;
-    }, 800);
+      subStatus.textContent = `Cache refreshed • ${selectedHen} (FW ${selectedFw})`;
+    }, 650);
   });
 
-  // فتح وإغلاق اللوحة السفلية عبر السهم
   drawerArrowBtn.addEventListener('click', () => {
     const opened = extraDrawer.classList.toggle('open');
     drawerArrowBtn.classList.toggle('open', opened);
@@ -109,14 +141,10 @@ document.addEventListener('DOMContentLoaded', () => {
   miniPayloadBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const payload = btn.dataset.payload;
-      subStatus.textContent = `Sending ${payload} (${selectedHen} / FW ${selectedFw})...`;
-      setTimeout(() => {
-        subStatus.textContent = `${payload} ready for FW ${selectedFw} — Zinzana-Store`;
-      }, 900);
+      loadPayloadFile(payload, payload);
     });
   });
 
-  // أزرار الأدوات العلوية
   function openModal(title, body) {
     modalTitle.textContent = title;
     modalBody.textContent = body;

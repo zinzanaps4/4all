@@ -24,7 +24,6 @@ body {
   flex-direction: column;
 }
 
-/* الشريط العلوي */
 .top-toolbar {
   display: flex;
   justify-content: space-between;
@@ -76,7 +75,6 @@ body {
   background: var(--surface-hover);
 }
 
-/* المساحة المركزية */
 .center-stage {
   flex: 1;
   max-width: 780px;
@@ -97,7 +95,6 @@ body {
   margin-bottom: 24px;
 }
 
-/* الشعار الدائري بصورة المستخدم */
 .emblem-wrap {
   width: 124px;
   height: 124px;
@@ -126,7 +123,6 @@ body {
   border-radius: 50%;
 }
 
-/* زر التشغيل الرئيسي */
 .start-btn {
   background: transparent;
   border: none;
@@ -171,7 +167,6 @@ body {
   margin-bottom: 22px;
 }
 
-/* صندوق اختيار الهين */
 .hen-box {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -243,7 +238,6 @@ body {
   transform: translate(-50%, -50%);
 }
 
-/* السهم السفلي */
 .drawer-arrow {
   background: transparent;
   border: none;
@@ -262,7 +256,6 @@ body {
   transform: rotate(180deg);
 }
 
-/* اللوحة المنسدلة */
 .extra-drawer {
   display: none;
   width: 100%;
@@ -334,7 +327,6 @@ body {
   padding-top: 10px;
 }
 
-/* نافذة المعلومات */
 .modal-backdrop {
   display: none;
   position: fixed;
